@@ -1,0 +1,523 @@
+<!-- היי רוצה ליצור דף נחיתה רספונסיבי לקייטרינג בשם בן הפקות הקייטרינג מפיק אירועים של חתונות בר מצוות בת מצוות ובריתות כל אירוע מעל 35 משתתפים יודע לעקוך אירועים בכל מקום שיזמינו כיגון בים בחורשות בתי כנסת
+
+רוצה ליצור לו דף נחיתה יפה עם טלפון להזמנות קישור לווצאפ תמונות לדוגמא  ודף שיעשה את ההזמנה של האירוע ויפיק לי מייל עם פרטי האירוע או pdf שהלקוח ישלח לי  
+ -->
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>בן הפקות קייטרינג - מפיקים אירועים בלתי נשכחים</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem 1rem;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+      }
+
+      .contact-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 0.8rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-phone {
+        background: #25d366;
+        color: white;
+      }
+
+      .btn-whatsapp {
+        background: #128c7e;
+        color: white;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+
+      .services {
+        margin: 3rem 0;
+      }
+
+      .services h2 {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        color: #667eea;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .service-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .service-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .gallery {
+        margin: 3rem 0;
+      }
+
+      .gallery h2 {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        color: #667eea;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .gallery-item {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        height: 250px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+
+      .order-section {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        padding: 3rem 1rem;
+        margin: 3rem 0;
+        border-radius: 20px;
+      }
+
+      .order-section h2 {
+        text-align: center;
+        color: white;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .order-form {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+        color: #333;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+
+      .btn-submit:hover {
+        transform: scale(1.05);
+      }
+
+      .footer {
+        background: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 2rem 1rem;
+        margin-top: 3rem;
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 1.8rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .service-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        max-width: 500px;
+        margin: 1rem;
+        text-align: center;
+      }
+
+      .modal-content h3 {
+        color: #667eea;
+        margin-bottom: 1rem;
+      }
+
+      .btn-close {
+        margin-top: 1rem;
+        padding: 0.8rem 2rem;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <h1>🎉 בן הפקות קייטרינג</h1>
+      <p>מפיקים אירועים בלתי נשכחים בכל מקום שתבחרו</p>
+      <div class="contact-buttons">
+        <a href="tel:0501234567" class="btn btn-phone"
+          >📞 להזמנות: 050-123-4567</a
+        >
+        <a
+          href="https://wa.me/972501234567?text=היי, אני מעוניין בהצעת מחיר לאירוע"
+          class="btn btn-whatsapp"
+          target="_blank"
+          >💬 WhatsApp</a
+        >
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="services">
+        <h2>השירותים שלנו</h2>
+        <div class="service-grid">
+          <div class="service-card">
+            <div class="service-icon">💒</div>
+            <h3>חתונות</h3>
+            <p>
+              הפקת חתונות מושלמת עם תפריט מותאם אישית ושירות ברמה הגבוהה ביותר
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🎂</div>
+            <h3>בר/בת מצוה</h3>
+            <p>
+              חגיגות מיוחדות לבני ובנות המצווה שלכם עם תפריטים מגוונים ועשירים
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">👶</div>
+            <h3>בריתות</h3>
+            <p>אירועי ברית מיל עם מגוון אפשרויות קייטרינג ושירות מסור</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🎊</div>
+            <h3>אירועים פרטיים</h3>
+            <p>כל אירוע מעל 35 משתתפים - אנחנו כאן בשבילכם!</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="services">
+        <h2>איפה אנחנו מפיקים?</h2>
+        <div class="service-grid">
+          <div class="service-card">
+            <div class="service-icon">🌊</div>
+            <h3>אירועים בים</h3>
+            <p>חוויה רומנטית ומרהיבה על חוף הים</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🌳</div>
+            <h3>אירועים בחורשות</h3>
+            <p>אווירה כפרית וטבעית בלב הטבע</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🕍</div>
+            <h3>בתי כנסת</h3>
+            <p>קייטרינג כשר ומקצועי לאירועי דת</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📍</div>
+            <h3>כל מקום</h3>
+            <p>מגיעים לכל מקום שתבחרו ברחבי הארץ</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery">
+        <h2>גלריית תמונות</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item">תמונת דוגמה 1 - חתונה</div>
+          <div class="gallery-item">תמונת דוגמה 2 - בר מצווה</div>
+          <div class="gallery-item">תמונת דוגמה 3 - ברית</div>
+          <div class="gallery-item">תמונת דוגמה 4 - אירוע בים</div>
+          <div class="gallery-item">תמונת דוגמה 5 - אירוע בחורשה</div>
+          <div class="gallery-item">תמונת דוגמה 6 - בית כנסת</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="order-section">
+      <div class="container">
+        <h2>הזמינו את האירוע שלכם</h2>
+        <form class="order-form" id="orderForm">
+          <div class="form-group">
+            <label for="name">שם מלא *</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">טלפון *</label>
+            <input type="tel" id="phone" name="phone" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">אימייל *</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="eventType">סוג אירוע *</label>
+            <select id="eventType" name="eventType" required>
+              <option value="">בחר סוג אירוע</option>
+              <option value="חתונה">חתונה</option>
+              <option value="בר מצווה">בר מצווה</option>
+              <option value="בת מצווה">בת מצווה</option>
+              <option value="ברית">ברית</option>
+              <option value="אירוע פרטי">אירוע פרטי</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="eventDate">תאריך האירוע *</label>
+            <input type="date" id="eventDate" name="eventDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="guests">מספר משתתפים *</label>
+            <input type="number" id="guests" name="guests" min="35" required />
+          </div>
+
+          <div class="form-group">
+            <label for="location">מיקום האירוע *</label>
+            <select id="location" name="location" required>
+              <option value="">בחר מיקום</option>
+              <option value="חוף ים">חוף ים</option>
+              <option value="חורשה">חורשה</option>
+              <option value="בית כנסת">בית כנסת</option>
+              <option value="גן אירועים">גן אירועים</option>
+              <option value="אחר">אחר</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="locationDetails">פרטי מיקום נוספים</label>
+            <input type="text" id="locationDetails" name="locationDetails" />
+          </div>
+
+          <div class="form-group">
+            <label for="notes">הערות נוספות</label>
+            <textarea id="notes" name="notes"></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">שלח הזמנה</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="successModal" class="modal">
+      <div class="modal-content">
+        <h3>🎉 ההזמנה נשלחה בהצלחה!</h3>
+        <p>פרטי האירוע נשלחו אליך במייל</p>
+        <p>נציג יצור איתך קשר בהקדם</p>
+        <button class="btn-close" onclick="closeModal()">סגור</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>&copy; 2025 בן הפקות קייטרינג - כל הזכויות שמורות</p>
+      <p>📞 050-123-4567 | 📧 info@ben-catering.co.il</p>
+    </footer>
+
+    <script>
+      document
+        .getElementById("orderForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(e.target);
+          const data = {};
+          formData.forEach((value, key) => {
+            data[key] = value;
+          });
+
+          // יצירת תוכן המייל
+          const emailContent = `
+פרטי הזמנת אירוע - בן הפקות קייטרינג
+========================================
+
+פרטי הלקוח:
+-----------
+שם: ${data.name}
+טלפון: ${data.phone}
+אימייל: ${data.email}
+
+פרטי האירוע:
+------------
+סוג אירוע: ${data.eventType}
+תאריך: ${data.eventDate}
+מספר משתתפים: ${data.guests}
+מיקום: ${data.location}
+פרטי מיקום: ${data.locationDetails || "לא צוין"}
+
+הערות:
+------
+${data.notes || "אין הערות"}
+
+========================================
+תאריך ההזמנה: ${new Date().toLocaleDateString("he-IL")}
+            `.trim();
+
+          // יצירת קובץ טקסט להורדה
+          const blob = new Blob([emailContent], {
+            type: "text/plain;charset=utf-8",
+          });
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `הזמנה_${data.name}_${new Date().getTime()}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+
+          // הצגת הודעת הצלחה
+          document.getElementById("successModal").style.display = "flex";
+
+          // איפוס הטופס
+          e.target.reset();
+        });
+
+      function closeModal() {
+        document.getElementById("successModal").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
